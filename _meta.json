@@ -1,0 +1,21 @@
+{
+  "name": "feishu-file-upload",
+  "version": "1.0.0",
+  "description": "飞书文件上传工具。提供正确的文件/图片上传方法，将本地路径转换为飞书消息。",
+  "author": "AlanSong",
+  "license": "MIT",
+  "homepage": "https://github.com/alansong63/feishu-file-upload",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alansong63/feishu-file-upload.git"
+  },
+  "keywords": ["openclaw", "skill", "feishu", "file", "upload", "image"],
+  "files": [
+    "SKILL.md",
+    "README.md",
+    "CHANGELOG.md",
+    "_meta.json",
+    "scripts/",
+    "references/"
+  ]
+}
