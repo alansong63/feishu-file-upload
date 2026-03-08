@@ -43,6 +43,50 @@ version: 1.0.0
 
 ---
 
+## ⚠️ 重要限制
+
+### 文件路径限制
+
+OpenClaw 的 `--media` 参数对文件路径有安全限制，**只允许以下目录**：
+
+- ✅ `/home/ubuntu/.openclaw/media/inbound/` -  inbound 消息目录
+- ✅ `/home/ubuntu/.openclaw/workspace/` - 主 workspace 目录
+- ✅ `/home/ubuntu/.openclaw/workspace-manager/` - manager workspace
+- ✅ `/home/ubuntu/.openclaw/workspace-assistant/` - assistant workspace
+- ✅ 其他 `.openclaw` 下的 workspace 目录
+
+**❌ 不允许的路径示例：**
+- `/home/ubuntu/.openclaw/workspace-clerk/reports/` - clerk workspace（需确认是否在白名单）
+- `/tmp/xxx` - 临时目录
+- `/home/other-user/xxx` - 其他用户目录
+
+### 解决方案
+
+**如果文件不在允许的目录，有两种方案：**
+
+**方案 A：移动到允许的目录**
+```bash
+# 复制到 workspace 目录
+cp /path/to/file.pdf /home/ubuntu/.openclaw/workspace/
+
+# 然后用新路径上传
+openclaw message send --media "/home/ubuntu/.openclaw/workspace/file.pdf"
+```
+
+**方案 B：使用 feishu_doc upload_file（推荐用于 PDF/文档）**
+```bash
+# 上传到飞书云文档
+feishu_doc upload_file \
+  --doc_token "文档 token" \
+  --file_path "/path/to/file.pdf" \
+  --filename "文件名.pdf"
+
+# 然后发送文档链接
+openclaw message send --message "文档链接：https://feishu.cn/docx/xxx"
+```
+
+---
+
 ## 使用方法
 
 ### 方法 1: 图片上传（推荐）

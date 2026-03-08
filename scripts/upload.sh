@@ -94,13 +94,13 @@ upload_file() {
     echo ""
     
     # 执行上传
+    # 注意：openclaw message send 不支持 --filename 参数，文件名会自动从路径提取
     "$OPENCLAW_BIN" message send \
         --channel "$CHANNEL" \
         --account "$ACCOUNT" \
         --target "$TARGET" \
         --message "$MESSAGE" \
-        --media "$FILE_PATH" \
-        --filename "$filename"
+        --media "$FILE_PATH"
     
     local exit_code=$?
     
